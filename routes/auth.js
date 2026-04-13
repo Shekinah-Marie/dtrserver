@@ -1,14 +1,16 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
-const Admin = require('../models/Admin');
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
 
-console.log("Admin model:", Admin);
+const Admin = require("../models/Admin");
+const connectDB = require("../config/db"); // ✅ IMPORTANT
 
 // REGISTER ADMIN
-router.post('/register', async (req, res) => {
+router.post("/register", async (req, res) => {
   try {
+    await connectDB(); // ✅ FIX
+
     const { email, password } = req.body;
 
     const existingAdmin = await Admin.findOne({ email });
@@ -20,7 +22,7 @@ router.post('/register', async (req, res) => {
 
     const newAdmin = new Admin({
       email,
-      password: hashedPassword
+      password: hashedPassword,
     });
 
     await newAdmin.save();
@@ -32,8 +34,10 @@ router.post('/register', async (req, res) => {
 });
 
 // LOGIN ADMIN
-router.post('/login', async (req, res) => {
+router.post("/login", async (req, res) => {
   try {
+    await connectDB(); // ✅ FIX
+
     const { email, password } = req.body;
 
     const admin = await Admin.findOne({ email });
@@ -48,18 +52,17 @@ router.post('/login', async (req, res) => {
 
     const token = jwt.sign(
       { id: admin._id },
-      'SECRET_KEY',
-      { expiresIn: '1h' }
+      process.env.JWT_SECRET,
+      { expiresIn: "1h" }
     );
 
-    // ✅ REMOVE PASSWORD FROM RESPONSE
-    const adminData = {
-      _id: admin._id,
-      email: admin.email
-    };
-
-    res.json({ token, admin: adminData });
-
+    res.json({
+      token,
+      admin: {
+        _id: admin._id,
+        email: admin.email,
+      },
+    });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
