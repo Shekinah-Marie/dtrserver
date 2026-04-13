@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    @page {
+      size: A4;
+      margin: 0.4in;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .header {
+      text-align: center;
+      font-size: 11px;
+      font-weight: bold;
+      line-height: 1.4;
+    }
+
+    .sub-header {
+      margin-top: 10px;
+      font-size: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid black;
+      padding: 3px;
+      text-align: center;
+      font-size: 9px;
+    }
+
+    .no-border {
+      border: none !important;
+    }
+
+    .left {
+      text-align: left;
+    }
+
+    .signature {
+      margin-top: 25px;
+      font-size: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    CIVIL SERVICE FORM NO. 48<br>
+    DAILY TIME RECORD
+  </div>
+
+  <div class="sub-header">
+    Name: <strong>{{name}}</strong><br>
+    For the Month of: <strong>{{month}}</strong>
+  </div>
+
+  <table>
+    <tr>
+      <th rowspan="2">Day</th>
+      <th colspan="2">AM</th>
+      <th colspan="2">PM</th>
+    </tr>
+    <tr>
+      <th>Arrival</th>
+      <th>Departure</th>
+      <th>Arrival</th>
+      <th>Departure</th>
+    </tr>
+
+    {{rows}}
+
+  </table>
+
+  <div class="signature">
+    <br><br>
+    ___________________________________<br>
+    Signature of Employee
+  </div>
+
+</body>
+</html>
